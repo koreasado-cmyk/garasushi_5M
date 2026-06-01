@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>가라스시 2026년 5월 모바일 보고서</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --ink: #111827;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --surface: #ffffff;
+      --soft-gray: #f1f5f9;
+      --danger: #dc2626;
+      --shadow: 0 14px 34px rgba(15, 23, 42, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.48;
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100%, 860px); margin: 0 auto; padding: 0 16px 48px; }
+    .hero { padding: 28px 0 16px; }
+    .eyebrow { color: var(--muted); font-size: 13px; font-weight: 700; }
+    h1 { margin: 8px 0 8px; font-size: clamp(28px, 9vw, 48px); line-height: 1.05; letter-spacing: 0; }
+    h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.15; letter-spacing: 0; }
+    h3 { margin: 0 0 12px; font-size: 18px; letter-spacing: 0; }
+    p { margin: 0; }
+    .hero-copy { color: #475569; font-size: 15px; max-width: 58ch; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      margin: 0 -16px 16px; padding: 10px 16px;
+      background: rgba(248, 250, 252, .92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, .85);
+      display: flex; gap: 8px; overflow-x: auto;
+    }
+    .nav a { flex: 0 0 auto; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 800; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .metric { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent, #334155); border-radius: 10px; padding: 12px; min-width: 0; box-shadow: 0 8px 20px rgba(15,23,42,.04); }
+    .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .metric strong { display: block; font-size: 18px; line-height: 1.2; word-break: keep-all; }
+    .metric em { display: block; margin-top: 4px; font-style: normal; color: var(--muted); font-size: 12px; }
+    .compare-grid { display: grid; gap: 10px; margin: 14px 0 18px; }
+    .compare-card { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 14px 14px 14px 58px; box-shadow: var(--shadow); }
+    .compare-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: var(--accent); }
+    .compare-card .rank { position: absolute; left: 18px; top: 16px; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--soft); color: var(--accent); font-weight: 900; }
+    .compare-card h3 { margin-bottom: 3px; }
+    .compare-card strong { display: block; font-size: 20px; }
+    .compare-card p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .section { margin: 18px 0; }
+    .section-kicker { color: var(--muted); font-size: 12px; font-weight: 900; margin-bottom: 5px; }
+    .lead { color: #475569; font-size: 15px; margin-bottom: 14px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 12px 0; box-shadow: 0 8px 22px rgba(15, 23, 42, .05); }
+    .panel-note { color: var(--muted); font-size: 13px; margin: -4px 0 10px; }
+    .bars { display: grid; gap: 12px; }
+    .bars.compact { gap: 9px; }
+    .bar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .bar-head b { min-width: 0; overflow-wrap: anywhere; }
+    .bar-head span { flex: 0 0 auto; color: #334155; font-weight: 800; }
+    .bar-track, .mini-track { width: 100%; height: 9px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-track i, .mini-track i { display: block; height: 100%; border-radius: inherit; }
+    .bar-row small { color: var(--muted); font-size: 12px; display: block; margin-top: 3px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .branch-section { margin: 22px 0 30px; padding-top: 10px; }
+    .branch-section h2::after { content: ""; display: block; width: 44px; height: 4px; margin-top: 9px; background: var(--accent); border-radius: 999px; }
+    .note-line, .check-line { margin: 12px 0; padding: 11px 12px; background: var(--soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, #fff); border-radius: 10px; color: #334155; font-size: 13px; font-weight: 700; }
+    .vendor-grid { display: grid; gap: 8px; }
+    .vendor-card { border: 1px solid var(--line); border-radius: 10px; padding: 11px; background: #fff; }
+    .vendor-card div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .vendor-card b { font-size: 15px; }
+    .vendor-card span { color: var(--muted); font-size: 12px; text-align: right; }
+    .vendor-card strong { display: block; margin-top: 6px; font-size: 18px; }
+    .vendor-card p { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .rank-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .rank-list li { border: 1px solid var(--line); border-radius: 10px; padding: 11px; background: #fff; }
+    .rank-list li > div:first-child { display: flex; justify-content: space-between; gap: 10px; }
+    .rank-list b { display: block; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+    .rank-list span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .rank-list strong { display: block; margin-top: 6px; font-size: 16px; }
+    .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 18px 0 4px; }
+    @media (min-width: 720px) {
+      .compare-grid { grid-template-columns: repeat(3, 1fr); }
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .metric-grid { grid-template-columns: repeat(3, 1fr); }
+      .vendor-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 390px) {
+      .wrap { padding-inline: 12px; }
+      .nav { margin-inline: -12px; padding-inline: 12px; }
+      .summary-grid, .metric-grid { grid-template-columns: 1fr; }
+      .metric strong { font-size: 17px; }
+    }
+    @media print {
+      .nav { position: static; }
+      body { background: #fff; }
+      .panel, .metric, .compare-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero" id="top">
+      <div class="eyebrow">2026년 5월 1일 ~ 2026년 5월 31일</div>
+      <h1>가라스시<br>5월 모바일 보고서</h1>
+      <p class="hero-copy">3개 지점 최종 비교와 지점별 매출·발주 핵심 지표를 모바일 화면에 맞춰 정리했습니다. 매입/매출은 제공된 업체 원장 기준입니다.</p>
+      <div class="summary-grid">
+        <div class="metric"><span>3개 지점 실매출</span><strong>334,354,812원</strong></div>
+        <div class="metric"><span>제공업체 매입액</span><strong>135,969,613원</strong></div>
+        <div class="metric"><span>매출 1위</span><strong>가경점</strong></div>
+        <div class="metric"><span>객단가 1위</span><strong>전주점</strong></div>
+      </div>
+    </header>
+    <nav class="nav" aria-label="보고서 이동">
+      <a href="#compare">비교</a>
+      <a href="#가경점">가경점</a>
+      <a href="#전주점">전주점</a>
+      <a href="#방서점">방서점</a>
+    </nav>
+
+    <section id="compare" class="section">
+      <div class="section-kicker">최종 요약</div>
+      <h2>3개 지점 비교</h2>
+      <div class="compare-grid">
+<article class="compare-card" style="--accent:#2563eb; --soft:#eff6ff">
+  <div class="rank">1</div>
+  <h3>가경점</h3>
+  <strong>131,195,730원</strong>
+  <p>비중 39.2% · 객단가 46,375원</p>
+</article>
+<article class="compare-card" style="--accent:#059669; --soft:#ecfdf5">
+  <div class="rank">2</div>
+  <h3>전주점</h3>
+  <strong>105,935,450원</strong>
+  <p>비중 31.7% · 객단가 55,290원</p>
+</article>
+<article class="compare-card" style="--accent:#d97706; --soft:#fff7ed">
+  <div class="rank">3</div>
+  <h3>방서점</h3>
+  <strong>97,223,632원</strong>
+  <p>비중 29.1% · 객단가 52,553원</p>
+</article></div>
+      <article class="panel">
+        <h3>실매출</h3>
+        <div class="bars">
+    <div class="bar-row">
+      <div class="bar-head"><b>가경점</b><span>13,120만원</span></div>
+      <div class="bar-track"><i style="width:100.00%; background:#2563eb"></i></div>
+      <small>매출비중 39.2%</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>전주점</b><span>10,594만원</span></div>
+      <div class="bar-track"><i style="width:80.75%; background:#059669"></i></div>
+      <small>매출비중 31.7%</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>방서점</b><span>9,722만원</span></div>
+      <div class="bar-track"><i style="width:74.11%; background:#d97706"></i></div>
+      <small>매출비중 29.1%</small>
+    </div></div>
+      </article>
+      <article class="panel">
+        <h3>매입/매출</h3>
+        <div class="bars">
+    <div class="bar-row">
+      <div class="bar-head"><b>전주점</b><span>43.0%</span></div>
+      <div class="bar-track"><i style="width:97.09%; background:#059669"></i></div>
+      <small>매입액 4,552만원</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>방서점</b><span>39.9%</span></div>
+      <div class="bar-track"><i style="width:90.07%; background:#d97706"></i></div>
+      <small>매입액 3,875만원</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>가경점</b><span>39.4%</span></div>
+      <div class="bar-track"><i style="width:89.04%; background:#2563eb"></i></div>
+      <small>매입액 5,170만원</small>
+    </div></div>
+      </article>
+      <article class="panel">
+        <h3>객단가</h3>
+        <div class="bars">
+    <div class="bar-row">
+      <div class="bar-head"><b>전주점</b><span>55,290원</span></div>
+      <div class="bar-track"><i style="width:97.09%; background:#059669"></i></div>
+      <small>고객 1,916명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>방서점</b><span>52,553원</span></div>
+      <div class="bar-track"><i style="width:92.28%; background:#d97706"></i></div>
+      <small>고객 1,850명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>가경점</b><span>46,375원</span></div>
+      <div class="bar-track"><i style="width:81.43%; background:#2563eb"></i></div>
+      <small>고객 2,829명</small>
+    </div></div>
+      </article>
+      <div class="note-line">전주점은 매출 2위이면서 객단가 1위지만, 제공업체 매입률도 가장 높아 원물·참치류 단가 관리 여지가 가장 큽니다.</div>
+    </section>
+
+    
+    <section id="가경점" class="branch-section" style="--accent:#2563eb; --soft:#eff6ff">
+      <div class="section-kicker">지점 보고서</div>
+      <h2>가경점</h2>
+      <p class="lead">매출과 고객 유입이 가장 강합니다. 객단가와 회전율을 올리면 같은 유입에서도 매출 효율이 더 좋아집니다.</p>
+      <div class="metric-grid">
+        <div class="metric"><span>실매출</span><strong>131,195,730원</strong><em>1위 / 3</em></div>
+        <div class="metric"><span>평균일매출</span><strong>4,232,120원</strong></div>
+        <div class="metric"><span>고객수</span><strong>2,829명</strong></div>
+        <div class="metric"><span>객단가</span><strong>46,375원</strong><em>3위</em></div>
+        <div class="metric"><span>제공업체 매입액</span><strong>51,698,670원</strong></div>
+        <div class="metric"><span>매입/매출</span><strong>39.4%</strong><em>매입률 1위</em></div>
+      </div>
+      <div class="note-line">최고 05/05 7,056,280원 · 최저 05/12 1,559,150원</div>
+      <article class="panel">
+        <h3>요일 평균 매출</h3>
+        <div class="bars compact">
+    <div class="bar-row">
+      <div class="bar-head"><b>월</b><span>507만원</span></div>
+      <div class="bar-track"><i style="width:82.58%; background:#2563eb"></i></div>
+      <small>고객 454명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>화</b><span>332만원</span></div>
+      <div class="bar-track"><i style="width:54.09%; background:#2563eb"></i></div>
+      <small>고객 280명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>수</b><span>200만원</span></div>
+      <div class="bar-track"><i style="width:32.50%; background:#2563eb"></i></div>
+      <small>고객 200명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>목</b><span>225만원</span></div>
+      <div class="bar-track"><i style="width:36.55%; background:#2563eb"></i></div>
+      <small>고객 233명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>금</b><span>420만원</span></div>
+      <div class="bar-track"><i style="width:68.33%; background:#2563eb"></i></div>
+      <small>고객 453명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>토</b><span>578만원</span></div>
+      <div class="bar-track"><i style="width:94.13%; background:#2563eb"></i></div>
+      <small>고객 588명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>일</b><span>614만원</span></div>
+      <div class="bar-track"><i style="width:100.00%; background:#2563eb"></i></div>
+      <small>고객 621명</small>
+    </div></div>
+      </article>
+      <article class="panel">
+        <h3>업체별 매입</h3>
+        <div class="vendor-grid">
+        <article class="vendor-card">
+          <div><b>삼학도수산</b><span>생선/활수산</span></div>
+          <strong>2,394만원</strong>
+          <p>지점 내 46.3% · 매출 대비 18.2%</p>
+        </article>
+        <article class="vendor-card">
+          <div><b>아노참치</b><span>참치/냉동수산/일식재료</span></div>
+          <strong>2,309만원</strong>
+          <p>지점 내 44.7% · 매출 대비 17.6%</p>
+        </article>
+        <article class="vendor-card">
+          <div><b>한국유통</b><span>식자재/야채/소모품</span></div>
+          <strong>467만원</strong>
+          <p>지점 내 9.0% · 매출 대비 3.6%</p>
+        </article></div>
+      </article>
+      <article class="panel">
+        <h3>판매 상품 TOP 5</h3>
+        <p class="panel-note">상위 2개 상품 매출 비중 95.1%</p>
+        <ol class="rank-list">
+            <li>
+              <div><b>1. 정성가득 초밥</b><span>56,099개 · 31일</span></div>
+              <strong>11,164만원</strong>
+              <div class="mini-track"><i style="width:100.00%; background:#2563eb"></i></div>
+            </li>
+            <li>
+              <div><b>2. 프리미엄 초밥</b><span>3,455개 · 31일</span></div>
+              <strong>1,313만원</strong>
+              <div class="mini-track"><i style="width:11.76%; background:#2563eb"></i></div>
+            </li>
+            <li>
+              <div><b>3. 소바</b><span>234개 · 31일</span></div>
+              <strong>152만원</strong>
+              <div class="mini-track"><i style="width:1.36%; background:#2563eb"></i></div>
+            </li>
+            <li>
+              <div><b>4. 스시랑 찰떡궁합 우동</b><span>165개 · 31일</span></div>
+              <strong>107만원</strong>
+              <div class="mini-track"><i style="width:0.96%; background:#2563eb"></i></div>
+            </li>
+            <li>
+              <div><b>5. 입가심까지 담백 라멘</b><span>112개 · 27일</span></div>
+              <strong>73만원</strong>
+              <div class="mini-track"><i style="width:0.65%; background:#2563eb"></i></div>
+            </li></ol>
+      </article>
+      <article class="panel">
+        <h3>발주 품목 TOP 7</h3>
+        <ol class="rank-list">
+        <li>
+          <div><b>1. 삼학도수산 · 연어(생물)</b><span>651.10 · 29일</span></div>
+          <strong>1,292만원</strong>
+          <div class="mini-track"><i style="width:100.00%; background:#2563eb"></i></div>
+        </li>
+        <li>
+          <div><b>2. 삼학도수산 · 광어</b><span>382 · 26일</span></div>
+          <strong>1,019만원</strong>
+          <div class="mini-track"><i style="width:78.87%; background:#2563eb"></i></div>
+        </li>
+        <li>
+          <div><b>3. 아노참치 · ANO참치-B:F4번도로(60상)</b><span>49.02 · 5일</span></div>
+          <strong>255만원</strong>
+          <div class="mini-track"><i style="width:19.72%; background:#2563eb"></i></div>
+        </li>
+        <li>
+          <div><b>4. 아노참치 · 황새치대절</b><span>120.34 · 7일</span></div>
+          <strong>193만원</strong>
+          <div class="mini-track"><i style="width:14.90%; background:#2563eb"></i></div>
+        </li>
+        <li>
+          <div><b>5. 아노참치 · 민물장어(12미)-중국</b><span>51 · 9일</span></div>
+          <strong>120만원</strong>
+          <div class="mini-track"><i style="width:9.27%; background:#2563eb"></i></div>
+        </li>
+        <li>
+          <div><b>6. 아노참치 · 초밥계란-국내</b><span>224 · 10일</span></div>
+          <strong>117만원</strong>
+          <div class="mini-track"><i style="width:9.09%; background:#2563eb"></i></div>
+        </li>
+        <li>
+          <div><b>7. 아노참치 · 백미새우(16g)-베트남</b><span>270 · 10일</span></div>
+          <strong>111만원</strong>
+          <div class="mini-track"><i style="width:8.57%; background:#2563eb"></i></div>
+        </li></ol>
+      </article>
+      <div class="check-line">원장 검산 · 삼학도수산 차이 0원 · 아노참치 차이 0원 · 한국유통 차이 0원</div>
+    </section>
+    
+    <section id="전주점" class="branch-section" style="--accent:#059669; --soft:#ecfdf5">
+      <div class="section-kicker">지점 보고서</div>
+      <h2>전주점</h2>
+      <p class="lead">객단가가 가장 높고 매출은 2위입니다. 다만 매입률이 높아 원물·참치류 단가 관리가 핵심입니다.</p>
+      <div class="metric-grid">
+        <div class="metric"><span>실매출</span><strong>105,935,450원</strong><em>2위 / 3</em></div>
+        <div class="metric"><span>평균일매출</span><strong>3,417,273원</strong></div>
+        <div class="metric"><span>고객수</span><strong>1,916명</strong></div>
+        <div class="metric"><span>객단가</span><strong>55,290원</strong><em>1위</em></div>
+        <div class="metric"><span>제공업체 매입액</span><strong>45,517,343원</strong></div>
+        <div class="metric"><span>매입/매출</span><strong>43.0%</strong><em>매입률 3위</em></div>
+      </div>
+      <div class="note-line">최고 05/05 5,893,648원 · 최저 05/20 883,470원</div>
+      <article class="panel">
+        <h3>요일 평균 매출</h3>
+        <div class="bars compact">
+    <div class="bar-row">
+      <div class="bar-head"><b>월</b><span>373만원</span></div>
+      <div class="bar-track"><i style="width:81.19%; background:#059669"></i></div>
+      <small>고객 275명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>화</b><span>314만원</span></div>
+      <div class="bar-track"><i style="width:68.38%; background:#059669"></i></div>
+      <small>고객 225명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>수</b><span>199만원</span></div>
+      <div class="bar-track"><i style="width:43.33%; background:#059669"></i></div>
+      <small>고객 170명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>목</b><span>262만원</span></div>
+      <div class="bar-track"><i style="width:56.99%; background:#059669"></i></div>
+      <small>고객 201명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>금</b><span>299만원</span></div>
+      <div class="bar-track"><i style="width:65.12%; background:#059669"></i></div>
+      <small>고객 275명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>토</b><span>442만원</span></div>
+      <div class="bar-track"><i style="width:96.21%; background:#059669"></i></div>
+      <small>고객 389명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>일</b><span>459만원</span></div>
+      <div class="bar-track"><i style="width:100.00%; background:#059669"></i></div>
+      <small>고객 381명</small>
+    </div></div>
+      </article>
+      <article class="panel">
+        <h3>업체별 매입</h3>
+        <div class="vendor-grid">
+        <article class="vendor-card">
+          <div><b>아노참치</b><span>참치/냉동수산/일식재료</span></div>
+          <strong>2,437만원</strong>
+          <p>지점 내 53.5% · 매출 대비 23.0%</p>
+        </article>
+        <article class="vendor-card">
+          <div><b>국제수산</b><span>생선/활수산</span></div>
+          <strong>1,792만원</strong>
+          <p>지점 내 39.4% · 매출 대비 16.9%</p>
+        </article>
+        <article class="vendor-card">
+          <div><b>한국유통</b><span>식자재/야채/소모품</span></div>
+          <strong>322만원</strong>
+          <p>지점 내 7.1% · 매출 대비 3.0%</p>
+        </article></div>
+      </article>
+      <article class="panel">
+        <h3>판매 상품 TOP 5</h3>
+        <p class="panel-note">상위 2개 상품 매출 비중 93.0%</p>
+        <ol class="rank-list">
+            <li>
+              <div><b>1. 정성가득 초밥</b><span>43,301개 · 31일</span></div>
+              <strong>8,615만원</strong>
+              <div class="mini-track"><i style="width:100.00%; background:#059669"></i></div>
+            </li>
+            <li>
+              <div><b>2. 프리미엄 초밥</b><span>3,250개 · 31일</span></div>
+              <strong>1,234만원</strong>
+              <div class="mini-track"><i style="width:14.33%; background:#059669"></i></div>
+            </li>
+            <li>
+              <div><b>3. 스시랑 찰떡궁합 우동</b><span>222개 · 31일</span></div>
+              <strong>144만원</strong>
+              <div class="mini-track"><i style="width:1.67%; background:#059669"></i></div>
+            </li>
+            <li>
+              <div><b>4. 입가심까지 담백 라멘</b><span>177개 · 31일</span></div>
+              <strong>115만원</strong>
+              <div class="mini-track"><i style="width:1.33%; background:#059669"></i></div>
+            </li>
+            <li>
+              <div><b>5. 소바</b><span>155개 · 29일</span></div>
+              <strong>101만원</strong>
+              <div class="mini-track"><i style="width:1.17%; background:#059669"></i></div>
+            </li></ol>
+      </article>
+      <article class="panel">
+        <h3>발주 품목 TOP 7</h3>
+        <ol class="rank-list">
+        <li>
+          <div><b>1. 국제수산 · 연어(노르웨이)</b><span>457.51 · 22일</span></div>
+          <strong>948만원</strong>
+          <div class="mini-track"><i style="width:100.00%; background:#059669"></i></div>
+        </li>
+        <li>
+          <div><b>2. 국제수산 · 광어(中大)</b><span>200.70 · 19일</span></div>
+          <strong>607만원</strong>
+          <div class="mini-track"><i style="width:64.06%; background:#059669"></i></div>
+        </li>
+        <li>
+          <div><b>3. 아노참치 · ANO참치-B:F4번도로(60상)</b><span>70.58 · 6일</span></div>
+          <strong>367만원</strong>
+          <div class="mini-track"><i style="width:38.71%; background:#059669"></i></div>
+        </li>
+        <li>
+          <div><b>4. 아노참치 · ANO참치-B:F적신</b><span>53.90 · 3일</span></div>
+          <strong>189만원</strong>
+          <div class="mini-track"><i style="width:19.90%; background:#059669"></i></div>
+        </li>
+        <li>
+          <div><b>5. 국제수산 · 점성어</b><span>102.80 · 18일</span></div>
+          <strong>153만원</strong>
+          <div class="mini-track"><i style="width:16.11%; background:#059669"></i></div>
+        </li>
+        <li>
+          <div><b>6. 아노참치 · 초밥참소라10g-터키</b><span>165 · 8일</span></div>
+          <strong>147만원</strong>
+          <div class="mini-track"><i style="width:15.49%; background:#059669"></i></div>
+        </li>
+        <li>
+          <div><b>7. 아노참치 · 민물장어(12미)-중국</b><span>46 · 8일</span></div>
+          <strong>108만원</strong>
+          <div class="mini-track"><i style="width:11.40%; background:#059669"></i></div>
+        </li></ol>
+      </article>
+      <div class="check-line">원장 검산 · 국제수산 차이 0원 · 아노참치 차이 0원 · 한국유통 차이 0원</div>
+    </section>
+    
+    <section id="방서점" class="branch-section" style="--accent:#d97706; --soft:#fff7ed">
+      <div class="section-kicker">지점 보고서</div>
+      <h2>방서점</h2>
+      <p class="lead">회전율과 객단가가 좋습니다. 평일 고객수 확대가 가장 직접적인 성장 포인트입니다.</p>
+      <div class="metric-grid">
+        <div class="metric"><span>실매출</span><strong>97,223,632원</strong><em>3위 / 3</em></div>
+        <div class="metric"><span>평균일매출</span><strong>3,136,246원</strong></div>
+        <div class="metric"><span>고객수</span><strong>1,850명</strong></div>
+        <div class="metric"><span>객단가</span><strong>52,553원</strong><em>2위</em></div>
+        <div class="metric"><span>제공업체 매입액</span><strong>38,753,600원</strong></div>
+        <div class="metric"><span>매입/매출</span><strong>39.9%</strong><em>매입률 2위</em></div>
+      </div>
+      <div class="note-line">최고 05/05 6,262,098원 · 최저 05/14 1,064,040원</div>
+      <article class="panel">
+        <h3>요일 평균 매출</h3>
+        <div class="bars compact">
+    <div class="bar-row">
+      <div class="bar-head"><b>월</b><span>382만원</span></div>
+      <div class="bar-track"><i style="width:88.28%; background:#d97706"></i></div>
+      <small>고객 285명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>화</b><span>301만원</span></div>
+      <div class="bar-track"><i style="width:69.51%; background:#d97706"></i></div>
+      <small>고객 232명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>수</b><span>178만원</span></div>
+      <div class="bar-track"><i style="width:41.18%; background:#d97706"></i></div>
+      <small>고객 160명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>목</b><span>178만원</span></div>
+      <div class="bar-track"><i style="width:41.03%; background:#d97706"></i></div>
+      <small>고객 165명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>금</b><span>294만원</span></div>
+      <div class="bar-track"><i style="width:67.80%; background:#d97706"></i></div>
+      <small>고객 287명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>토</b><span>386만원</span></div>
+      <div class="bar-track"><i style="width:89.03%; background:#d97706"></i></div>
+      <small>고객 355명</small>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><b>일</b><span>433만원</span></div>
+      <div class="bar-track"><i style="width:100.00%; background:#d97706"></i></div>
+      <small>고객 366명</small>
+    </div></div>
+      </article>
+      <article class="panel">
+        <h3>업체별 매입</h3>
+        <div class="vendor-grid">
+        <article class="vendor-card">
+          <div><b>아노참치</b><span>참치/냉동수산/일식재료</span></div>
+          <strong>1,819만원</strong>
+          <p>지점 내 46.9% · 매출 대비 18.7%</p>
+        </article>
+        <article class="vendor-card">
+          <div><b>삼학도수산</b><span>생선/활수산</span></div>
+          <strong>1,711만원</strong>
+          <p>지점 내 44.2% · 매출 대비 17.6%</p>
+        </article>
+        <article class="vendor-card">
+          <div><b>한국유통</b><span>식자재/야채/소모품</span></div>
+          <strong>345만원</strong>
+          <p>지점 내 8.9% · 매출 대비 3.6%</p>
+        </article></div>
+      </article>
+      <article class="panel">
+        <h3>판매 상품 TOP 5</h3>
+        <p class="panel-note">상위 2개 상품 매출 비중 92.0%</p>
+        <ol class="rank-list">
+            <li>
+              <div><b>1. 정성가득 초밥</b><span>41,007개 · 31일</span></div>
+              <strong>8,108만원</strong>
+              <div class="mini-track"><i style="width:100.00%; background:#d97706"></i></div>
+            </li>
+            <li>
+              <div><b>2. 프리미엄 초밥</b><span>2,216개 · 31일</span></div>
+              <strong>837만원</strong>
+              <div class="mini-track"><i style="width:10.33%; background:#d97706"></i></div>
+            </li>
+            <li>
+              <div><b>3. 소주</b><span>245개 · 31일</span></div>
+              <strong>122만원</strong>
+              <div class="mini-track"><i style="width:1.50%; background:#d97706"></i></div>
+            </li>
+            <li>
+              <div><b>4. 소바</b><span>185개 · 31일</span></div>
+              <strong>120만원</strong>
+              <div class="mini-track"><i style="width:1.48%; background:#d97706"></i></div>
+            </li>
+            <li>
+              <div><b>5. 베스트A</b><span>60개 · 22일</span></div>
+              <strong>107만원</strong>
+              <div class="mini-track"><i style="width:1.32%; background:#d97706"></i></div>
+            </li></ol>
+      </article>
+      <article class="panel">
+        <h3>발주 품목 TOP 7</h3>
+        <ol class="rank-list">
+        <li>
+          <div><b>1. 삼학도수산 · 연어(생물)</b><span>484.10 · 27일</span></div>
+          <strong>965만원</strong>
+          <div class="mini-track"><i style="width:100.00%; background:#d97706"></i></div>
+        </li>
+        <li>
+          <div><b>2. 삼학도수산 · 광어</b><span>217 · 25일</span></div>
+          <strong>649만원</strong>
+          <div class="mini-track"><i style="width:67.29%; background:#d97706"></i></div>
+        </li>
+        <li>
+          <div><b>3. 아노참치 · ANO참치-B:F4번도로(60상)</b><span>21.40 · 4일</span></div>
+          <strong>111만원</strong>
+          <div class="mini-track"><i style="width:11.54%; background:#d97706"></i></div>
+        </li>
+        <li>
+          <div><b>4. 아노참치 · 새우노바시30미-베트남</b><span>170 · 9일</span></div>
+          <strong>99만원</strong>
+          <div class="mini-track"><i style="width:10.22%; background:#d97706"></i></div>
+        </li>
+        <li>
+          <div><b>5. 아노참치 · ANO참치-B:F적신</b><span>27.30 · 5일</span></div>
+          <strong>98만원</strong>
+          <div class="mini-track"><i style="width:10.19%; background:#d97706"></i></div>
+        </li>
+        <li>
+          <div><b>6. 아노참치 · 타코와사비-베트남</b><span>45 · 9일</span></div>
+          <strong>97만원</strong>
+          <div class="mini-track"><i style="width:10.03%; background:#d97706"></i></div>
+        </li>
+        <li>
+          <div><b>7. 아노참치 · 민물장어(12미)-중국</b><span>39 · 9일</span></div>
+          <strong>92만원</strong>
+          <div class="mini-track"><i style="width:9.50%; background:#d97706"></i></div>
+        </li></ol>
+      </article>
+      <div class="check-line">원장 검산 · 삼학도수산 차이 0원 · 아노참치 차이 0원 · 한국유통 차이 0원</div>
+    </section>
+    
+
+    <footer class="foot">
+      <p>생성 기준: 매출 보고서 Excel, 업체별 원장 Excel/PDF. GitHub Pages 배포용 단일 HTML.</p>
+    </footer>
+  </main>
+</body>
+</html>
